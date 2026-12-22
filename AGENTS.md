@@ -1356,7 +1356,7 @@ fd = "10.4.2"
 "npm:@commitlint/types" = "19.5.0"
 "npm:skills" = "1.5.24"
 "cargo:https://github.com/DenisGorbachev/cargo-insert-docs" = { version = "rev:9bccf15cc367a50d2652b0eaf5da7faf5929c666", crate = "cargo-insert-docs", locked = true }
-"cargo:https://github.com/DenisGorbachev/repotasks" = { version = "rev:602974690ac30a38eb6fff4d45e8f1fc1fb350cf", locked = true }
+"cargo:https://github.com/DenisGorbachev/repotasks" = { version = "rev:b60a48653727d60d07e25251124337bd058add9f", locked = true }
 "cargo:cargo-hack" = "0.6.33"
 "cargo:cargo-nextest" = "0.9.145"
 "cargo:cargo-expand" = "1.0.114"
@@ -1385,7 +1385,7 @@ run = [{ tasks = ["lint", "test:ci"] }]
 depends = ["test:code", "test:docs"]
 
 [tasks."lint"]
-depends = ["lint:name", "lint:configs", "lint:code", "lint:code:style", "lint:shell", "lint:nu", "lint:docs", "lint:generated", "lint:reports"]
+depends = ["lint:name", "lint:configs", "lint:deps", "lint:code", "lint:code:style", "lint:shell", "lint:nu", "lint:docs", "lint:generated", "lint:reports"]
 
 [tasks."lint:name"]
 run = [{ task = "fix:name", args = ["--check"] }]
@@ -1398,6 +1398,9 @@ run = [{ task = "fix:cargo", args = ["--check"] }]
 
 [tasks."lint:configs:fnox"]
 run = [{ task = "fix:fnox" }]
+
+[tasks."lint:deps"]
+run = [{ task = "fix:deps", args = ["--check"] }]
 
 [tasks."lint:code"]
 run = "cargo hack clippy --locked --workspace --all-targets --each-feature -- -D warnings"
@@ -1460,7 +1463,7 @@ run = [{ task = "nu", args = ["nufmt", "--shebang"] }]
 run = [{ task = "lint:shell", args = ["--fix"] }]
 
 [tasks."fix:code:warnings"]
-depends = ["fix:cargo"]
+depends = ["fix:cargo", "fix:deps"]
 # second pass is needed because "cargo clippy --fix" exits with 0 even if some warnings remain
 env = { __CARGO_FIX_YOLO = 'yeah' }
 run = [
